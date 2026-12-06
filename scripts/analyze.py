@@ -3,6 +3,11 @@
   python scripts/analyze.py --runs runs --out results
   python scripts/analyze.py --runs runs_toy --out results_toy --setting toy
 
+Rebuild every table and figure from the saved results in this repository (no runs/ folder,
+no GPU needed):
+  python scripts/analyze.py --from-results results --out results --setting A
+  python scripts/analyze.py --from-results results --out results_B --setting B
+
 Outputs (in --out):
   results_long.csv          one row per (run, generation), all metrics + degradation
   table_gen0.csv            gen-0 metrics per language, with the real-data ceiling rows
@@ -81,13 +86,25 @@ def fertilities(runs: Path) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="runs")
+    ap.add_argument("--from-results", default=None,
+                    help="folder with a saved results_wide.csv, table_gen0.csv and table_fertility_raw.csv; "
+                         "used instead of --runs to rebuild all tables and figures without the raw runs")
     ap.add_argument("--out", default="results")
     ap.add_argument("--setting", default="A", help="setting used for the main figures")
     ap.add_argument("--final-gen", type=int, default=5, help="generation for RQ5 safe fraction")
     a = ap.parse_args()
     runs, out = Path(a.runs), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    df = collect(runs)
+    if a.from_results:
+        src = Path(a.from_results)
+        df = pd.read_csv(src / "results_wide.csv")
+        df = df[[c for c in df.columns if not c.startswith("deg_") and c != "run_id"]]  # recomputed below
+        g0_saved = pd.read_csv(src / "table_gen0.csv")
+        ceil_saved = g0_saved[g0_saved["row"] == "real-data ceiling"].reset_index(drop=True)
+        fert_saved = pd.read_csv(src / "table_fertility_raw.csv")
+    else:
+        df = collect(runs)
+        ceil_saved = fert_saved = None
     if df.empty:
         raise SystemExit(f"no finished runs under {runs}")
     df = S.add_degradation(df)
@@ -109,7 +126,7 @@ def main():
     metric_cols = [m for m in METRICS if m in df]
     g0 = df[df.gen == 0].groupby(["setting", "lang"])[metric_cols].mean().reset_index()
     g0.insert(2, "row", "gen 0 model")
-    ceil = ceilings(runs)
+    ceil = ceil_saved if ceil_saved is not None else ceilings(runs)
     t0 = pd.concat([g0, ceil[[c for c in ceil.columns if c in g0.columns]]], ignore_index=True)
     t0.to_csv(out / "table_gen0.csv", index=False)
     md += ["## Generation 0 vs real-data ceiling", "", t0.round(4).to_markdown(index=False), ""]
@@ -157,21 +174,28 @@ def main():
         sf.to_csv(out / "table_safe_fraction.csv", index=False)
         md += [f"## RQ5 safe real-data fraction (gen {final})", "", sf.to_markdown(index=False), ""]
 
-    # fertility (RQ4)
-    fert = fertilities(runs)
+    # fertility (RQ4): Setting B only (each language at 16k, plus the vocabulary sweep). Mixing in
+    # Setting A points would correlate the two settings, not fertility with collapse.
+    fert = fert_saved if fert_saved is not None else fertilities(runs)
     if not fert.empty:
         fert.to_csv(out / "table_fertility_raw.csv", index=False)
-        hr = head.copy()
-        hr["model_key"] = hr.vocab.apply(lambda v: f"v{int(v)}" if pd.notna(v) else "base")
         fm = fert.groupby(["setting", "lang", "model_key"]).fertility.mean().reset_index()
-        hr = S.main_runs(hr)
-        pts = hr[hr.regime == "replace"].merge(fm, on=["setting", "lang", "model_key"])
-        rho = S.spearman_ci(pts.fertility, pts.rate_mean) if len(pts) >= 3 else None
-        pts.to_csv(out / "table_fertility.csv", index=False)
-        if rho:
-            md += ["## RQ4 fertility vs collapse rate", "", json.dumps({k: (round(v, 4) if isinstance(v, float)
-                                                                        else v) for k, v in rho.items()}), ""]
-        plots.fertility_vs_rate(pts, out / "fig_fertility_vs_rate.png", rho)
+        rb = rates[(rates.metric == HEADLINE) & (rates.setting == "B") & (rates.regime == "replace")]
+        for k, v in S.DEFAULTS.items():
+            if k in rb:
+                rb = rb[rb[k] == v]
+        if not rb.empty:
+            rb = rb.assign(model_key=rb.vocab.map(lambda v: f"v{int(v)}" if pd.notna(v) else "base"))
+            pts = (rb.groupby(["setting", "lang", "vocab", "model_key"]).collapse_rate.mean().reset_index()
+                   .merge(fm, on=["setting", "lang", "model_key"]).rename(columns={"collapse_rate": "rate_mean"}))
+            pts.to_csv(out / "table_fertility.csv", index=False)
+            swept = pts.groupby("lang").vocab.nunique()
+            sweep = pts[pts.lang.isin(swept[swept > 1].index)]
+            res = {"all Setting B points": S.spearman_ci(pts.fertility, pts.rate_mean),
+                   "vocabulary sweep only": S.spearman_ci(sweep.fertility, sweep.rate_mean)}
+            md += ["## RQ4 fertility vs collapse rate (Setting B)", "",
+                   pd.DataFrame(res).T.round(4).to_markdown(), ""]
+            plots.fertility_vs_rate(pts, out / "fig_fertility_vs_rate.png", res["vocabulary sweep only"])
 
     # compute
     comp = (df.groupby(["setting", "lang", "regime"])[["time_train_s", "time_generate_s", "train_steps",
