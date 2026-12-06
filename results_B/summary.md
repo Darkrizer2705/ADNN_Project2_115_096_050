@@ -30,45 +30,45 @@ Runs: 48 | rows: 284
 | setting   | lang   | regime     |   mix_f |   vocab |   temperature |   top_p | filter   |   prompt_words |   budget |   max_new_tokens | accumulate_mode   |   rate_mean |    ci_lo |    ci_hi |   n_seeds | metric   |
 |:----------|:-------|:-----------|--------:|--------:|--------------:|--------:|:---------|---------------:|---------:|-----------------:|:------------------|------------:|---------:|---------:|----------:|:---------|
 | A         | en     | accumulate |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0058 |   0.0023 |   0.0094 |         2 | bpc_eval |
-| A         | en     | fresh      |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |     -0.0005 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | mix        |    0.05 |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0166 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | mix        |    0.1  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0152 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | mix        |    0.2  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0082 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | mix        |    0.5  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0031 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | replace    |  nan    |     nan |           0.7 |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0262 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | replace    |  nan    |     nan |           1   |    0.95 | clean    |             16 |  2000000 |              128 |                   |      0.0232 | nan      | nan      |         1 | bpc_eval |
-| A         | en     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0284 |   0.0223 |   0.0345 |         2 | bpc_eval |
+| A         | en     | fresh      |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |     -0.0005 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | mix        |    0.05 |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0166 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | mix        |    0.1  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0152 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | mix        |    0.2  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0082 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | mix        |    0.5  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0031 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | replace    |  nan    |     nan |           0.7 |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0262 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | replace    |  nan    |     nan |           1   |    0.95 | clean    |             16 |  2000000 |              128 | nan               |      0.0232 | nan      | nan      |         1 | bpc_eval |
+| A         | en     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0284 |   0.0223 |   0.0345 |         2 | bpc_eval |
 | A         | hi     | accumulate |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0151 |   0.0097 |   0.0205 |         2 | bpc_eval |
-| A         | hi     | mix        |    0.05 |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0374 | nan      | nan      |         1 | bpc_eval |
-| A         | hi     | mix        |    0.1  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0282 | nan      | nan      |         1 | bpc_eval |
-| A         | hi     | mix        |    0.2  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0191 | nan      | nan      |         1 | bpc_eval |
-| A         | hi     | mix        |    0.5  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |     -0.0029 | nan      | nan      |         1 | bpc_eval |
-| A         | hi     | replace    |  nan    |     nan |           0.7 |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0756 | nan      | nan      |         1 | bpc_eval |
-| A         | hi     | replace    |  nan    |     nan |           1   |    0.95 | clean    |             16 |  2000000 |              128 |                   |      0.1122 | nan      | nan      |         1 | bpc_eval |
-| A         | hi     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.1143 |   0.0398 |   0.1889 |         2 | bpc_eval |
-| A         | hi     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              480 |                   |      0.0597 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | mix        |    0.05 |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0374 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | mix        |    0.1  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0282 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | mix        |    0.2  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0191 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | mix        |    0.5  |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |     -0.0029 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | replace    |  nan    |     nan |           0.7 |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0756 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | replace    |  nan    |     nan |           1   |    0.95 | clean    |             16 |  2000000 |              128 | nan               |      0.1122 | nan      | nan      |         1 | bpc_eval |
+| A         | hi     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.1143 |   0.0398 |   0.1889 |         2 | bpc_eval |
+| A         | hi     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              480 | nan               |      0.0597 | nan      | nan      |         1 | bpc_eval |
 | A         | mr     | accumulate |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0145 |   0.009  |   0.02   |         2 | bpc_eval |
-| A         | mr     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.1124 |   0.1056 |   0.1191 |         2 | bpc_eval |
+| A         | mr     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.1124 |   0.1056 |   0.1191 |         2 | bpc_eval |
 | A         | te     | accumulate |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0165 |   0.0104 |   0.0226 |         2 | bpc_eval |
-| A         | te     | fresh      |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0002 | nan      | nan      |         1 | bpc_eval |
-| A         | te     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.1495 |   0.1115 |   0.1874 |         2 | bpc_eval |
-| A         | te     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |             1150 |                   |      0.0454 | nan      | nan      |         1 | bpc_eval |
+| A         | te     | fresh      |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0002 | nan      | nan      |         1 | bpc_eval |
+| A         | te     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.1495 |   0.1115 |   0.1874 |         2 | bpc_eval |
+| A         | te     | replace    |  nan    |     nan |           1   |    0.95 | none     |             16 |  2000000 |             1150 | nan               |      0.0454 | nan      | nan      |         1 | bpc_eval |
 | B         | en     | accumulate |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0092 | nan      | nan      |         1 | bpc_eval |
-| B         | en     | replace    |  nan    |   16000 |           1   |    0.95 | none     |              8 |  2000000 |              128 |                   |      0.0486 | nan      | nan      |         1 | bpc_eval |
-| B         | en     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  1000000 |              128 |                   |      0.0317 | nan      | nan      |         1 | bpc_eval |
-| B         | en     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0492 | nan      | nan      |         1 | bpc_eval |
+| B         | en     | replace    |  nan    |   16000 |           1   |    0.95 | none     |              8 |  2000000 |              128 | nan               |      0.0486 | nan      | nan      |         1 | bpc_eval |
+| B         | en     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  1000000 |              128 | nan               |      0.0317 | nan      | nan      |         1 | bpc_eval |
+| B         | en     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0492 | nan      | nan      |         1 | bpc_eval |
 | B         | hi     | accumulate |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0086 | nan      | nan      |         1 | bpc_eval |
-| B         | hi     | replace    |  nan    |    8000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0451 | nan      | nan      |         1 | bpc_eval |
-| B         | hi     | replace    |  nan    |   16000 |           1   |    0.95 | none     |              8 |  2000000 |              128 |                   |      0.0484 | nan      | nan      |         1 | bpc_eval |
-| B         | hi     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  1000000 |              128 |                   |      0.0324 | nan      | nan      |         1 | bpc_eval |
-| B         | hi     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0491 | nan      | nan      |         1 | bpc_eval |
-| B         | hi     | replace    |  nan    |   32000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0473 | nan      | nan      |         1 | bpc_eval |
+| B         | hi     | replace    |  nan    |    8000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0451 | nan      | nan      |         1 | bpc_eval |
+| B         | hi     | replace    |  nan    |   16000 |           1   |    0.95 | none     |              8 |  2000000 |              128 | nan               |      0.0484 | nan      | nan      |         1 | bpc_eval |
+| B         | hi     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  1000000 |              128 | nan               |      0.0324 | nan      | nan      |         1 | bpc_eval |
+| B         | hi     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0491 | nan      | nan      |         1 | bpc_eval |
+| B         | hi     | replace    |  nan    |   32000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0473 | nan      | nan      |         1 | bpc_eval |
 | B         | mr     | accumulate |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0081 | nan      | nan      |         1 | bpc_eval |
-| B         | mr     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0409 | nan      | nan      |         1 | bpc_eval |
+| B         | mr     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0409 | nan      | nan      |         1 | bpc_eval |
 | B         | te     | accumulate |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | subsample         |      0.0099 | nan      | nan      |         1 | bpc_eval |
-| B         | te     | replace    |  nan    |    8000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0472 | nan      | nan      |         1 | bpc_eval |
-| B         | te     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0499 | nan      | nan      |         1 | bpc_eval |
-| B         | te     | replace    |  nan    |   32000 |           1   |    0.95 | none     |             16 |  2000000 |              128 |                   |      0.0473 | nan      | nan      |         1 | bpc_eval |
+| B         | te     | replace    |  nan    |    8000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0472 | nan      | nan      |         1 | bpc_eval |
+| B         | te     | replace    |  nan    |   16000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0499 | nan      | nan      |         1 | bpc_eval |
+| B         | te     | replace    |  nan    |   32000 |           1   |    0.95 | none     |             16 |  2000000 |              128 | nan               |      0.0473 | nan      | nan      |         1 | bpc_eval |
 
 (one row per run configuration; ablation rows are separate from the main protocol)
 
@@ -233,9 +233,12 @@ Runs: 48 | rows: 284
 | A         | en     |      nan | [0.05, 0.1, 0.2, 0.5] | ['bpc_eval', 'bpc_heldout', 'distinct_1', 'distinct_2', 'ret_rare_lexeme', 'ret_rare_inflection', 'ret_rare_char_bigram'] |
 | A         | hi     |      nan | [0.05, 0.1, 0.2, 0.5] | ['bpc_eval', 'bpc_heldout', 'distinct_1', 'ret_rare_lexeme', 'ret_rare_inflection', 'ret_rare_char_bigram']               |
 
-## RQ4 fertility vs collapse rate
+## RQ4 fertility vs collapse rate (Setting B)
 
-{"rho": 0.9048, "ci_lo": 0.4074, "ci_hi": 1.0, "p": 0.002, "n": 8}
+|                       |     rho |   ci_lo |   ci_hi |      p |   n |
+|:----------------------|--------:|--------:|--------:|-------:|----:|
+| all Setting B points  | -0.2381 | -0.8987 |  0.6203 | 0.5702 |   8 |
+| vocabulary sweep only | -0.1429 | -1      |  0.92   | 0.7872 |   6 |
 
 ## Compute and generation logs (means)
 
