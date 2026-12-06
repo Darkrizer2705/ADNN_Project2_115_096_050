@@ -1,0 +1,55 @@
+# Setting A: Qwen2.5-0.5B fine-tuned on each generation's data (main experiment).
+# Every value here is a protocol choice; see README "Protocol decisions" before main runs.
+setting: A
+backend: qwen
+base_model: Qwen/Qwen2.5-0.5B
+data_dir: data
+out_dir: runs
+langs: [en, hi, mr, te]
+seeds: [0, 1]
+
+# data
+budget_words: 2000000        # words per generation corpus (D0, S_k, fresh pools)
+heldout_words: 100000        # brief: held-out 5% of the Wikipedia text (5% of 2M), split by article
+n_fresh: 3                   # fresh real pools (fresh-data control, 3 generations)
+data_seed: 0                 # D0 is identical for every run seed
+eval_set: flores_devtest     # main eval set (issue 8). Tune on flores_dev, never devtest.
+clean: {min_line_words: 3, min_script_share: 0.8, min_article_words: 50}   # brief 4.3: 80% script
+
+# generation
+gens: 5
+prompt_words: 16
+max_new_tokens: 128          # issue 2: token budget, words per continuation are logged
+temperature: 1.0             # brief default; ablation 0.7
+top_p: 0.95                  # brief default
+filter: none                 # brief: no filtering (only empty outputs removed). Ablation: clean
+drop_cut_last_word: true     # issue 3
+eval_words: 200000           # generated words for tail / JSD / drift metrics (equal for all runs)
+distinct_words: 50000        # brief: distinct-1/2 on fixed 50,000-word samples
+n_samples_saved: 500
+init_words_per_continuation: 60
+use_vllm: true
+vllm_gpu_memory: 0.6         # lower this if Windows/WSL already uses part of the GPU
+vllm_max_model_len: 1024
+gen_batch_size: 64           # Hugging Face fallback only
+
+# training (issue 4/5: fixed epochs; optimizer steps are logged)
+block_size: 512
+batch_size: 8
+grad_accum: 4
+epochs: 1
+lr: 3.0e-5
+warmup_frac: 0.05
+weight_decay: 0.0
+grad_checkpointing: true
+bf16: true
+weights_bf16: false          # true = fits ~8 GB VRAM (lower precision; report it)
+save_bf16: true              # checkpoints saved in bf16 (~1 GB instead of ~2 GB)
+score_batch_size: 16
+log_every: 50
+
+# metrics
+n_boot: 1000                 # brief: 1,000 bootstrap resamples
+lid: fasttext                # fasttext | indiclid | script | none
+lid_model: models/lid.176.bin
+keep_models: gen0            # gen0 | all | none  (Qwen checkpoints are ~2 GB each)

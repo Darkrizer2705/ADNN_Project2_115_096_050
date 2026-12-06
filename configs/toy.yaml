@@ -1,0 +1,19 @@
+# CPU smoke test: character n-gram "model" on generated toy data. Numbers are NOT findings.
+inherit: base.yaml
+setting: toy
+backend: ngram
+order: 5
+data_dir: data_toy
+out_dir: runs_toy
+budget_words: 15000
+heldout_words: 2000
+heldout_eval_lines: 200
+eval_words: 5000
+n_samples_saved: 200
+max_new_tokens: 250          # characters for the toy model
+init_words_per_continuation: 30
+min_gen_chunk: 32
+n_boot: 50
+distinct_words: 5000
+lid: script
+use_vllm: false

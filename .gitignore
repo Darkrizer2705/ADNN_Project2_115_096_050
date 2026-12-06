@@ -1,0 +1,18 @@
+# large data / outputs
+data/
+data_toy/
+runs*/
+sheets/
+models/
+*.log
+*.zip
+*.tar.gz
+*.bin
+*.safetensors
+# keep results/ and results_B/ (small tables + figures)
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/

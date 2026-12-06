@@ -1,0 +1,36 @@
+# Model Collapse in Indian Languages — starting requirements
+# Installed by setup.sh into a Python 3.12 environment.
+# vLLM (Setting A only) is optional:  INSTALL_VLLM=1 bash setup.sh
+# After everything works:  pip freeze > requirements.lock.txt  (week-1 item)
+
+# --- Setting A: Qwen2.5-0.5B fine-tuning + fast generation ---
+torch                 # PyTorch with CUDA (the default Linux build on PyPI)
+transformers          # Qwen2.5 (Setting A) and GPT-2 (Setting B) models
+accelerate            # training utilities used by transformers
+tokenizers
+
+# --- Setting B: small GPT-2 trained from scratch + vocab sweep (8k/16k/32k) ---
+sentencepiece         # trains the per-language tokenizers
+
+# --- Data: Wikipedia (en/hi/mr/te), FLORES+ (eval), Sangraha fallback ---
+datasets              # downloads wikimedia/wikipedia, FLORES+, Sangraha
+huggingface_hub       # `huggingface-cli login` — FLORES+ is gated, accept its terms first
+regex                 # Unicode-aware cleaning (scripts, aksharas, conjuncts)
+
+# --- Language ID (RQ3 script drift) ---
+fasttext-wheel        # fastText LID (lid.176.bin) + needed by IndicLID's FT models
+# IndicLID is NOT on PyPI: clone https://github.com/AI4Bharat/IndicLID and
+# download its model files per the repo README (the plan flags its API as unchecked).
+
+# --- Statistics & figures (collapse rates, interaction test, Spearman CI) ---
+numpy
+pandas
+scipy                 # Spearman, bootstrap
+statsmodels           # cluster-robust language x generation interaction test
+matplotlib            # paper figures
+
+# --- Config, progress, tests ---
+pyyaml                # configs/base.yaml
+tqdm
+tabulate              # markdown tables in summary.md
+pytest                # `pytest -q tests` (10 unit tests)

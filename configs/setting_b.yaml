@@ -1,0 +1,23 @@
+# Setting B: GPT-2-style model of about 50M parameters (brief), trained from scratch,
+# SentencePiece tokenizer trained on D0.
+# Removes pretraining; the vocab sweep (8k/16k/32k) is the causal test of fertility (RQ4).
+inherit: base.yaml
+setting: B
+backend: gpt2sp
+vocab_size: 16000
+sp_model_type: bpe
+seeds: [0, 1, 2]
+n_layer: 8
+n_head: 10
+n_embd: 640                  # 8 x 640 + 16k vocab = about 50M parameters
+block_size: 512
+batch_size: 8                # fits a 4 GB laptop GPU; effective batch 8 x 4 = 32 blocks
+grad_accum: 4
+epochs: 3
+lr: 5.0e-4
+warmup_frac: 0.05
+weight_decay: 0.1
+grad_checkpointing: false
+use_vllm: false
+gen_batch_size: 128
+keep_models: gen0

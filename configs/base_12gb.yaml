@@ -1,0 +1,10 @@
+# Setting A on a GPU with ~12 GB usable (e.g. a 16 GB card shared with other work).
+# Same effective batch as base.yaml (4 x 8 = 32 blocks per step), so results stay comparable.
+inherit: base.yaml
+batch_size: 4
+grad_accum: 8
+grad_checkpointing: true
+score_batch_size: 8
+vllm_gpu_memory: 0.5          # fraction of the WHOLE card; 0.5 x 16 GB = 8 GB for generation
+vllm_max_model_len: 1024
+# If training still runs out of memory: --set weights_bf16=true  (and mention it in the report)

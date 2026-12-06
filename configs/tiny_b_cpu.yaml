@@ -1,0 +1,26 @@
+# Real PyTorch Setting B on CPU with toy data: checks training, scoring and generation code.
+inherit: setting_b.yaml
+setting: tinyB
+data_dir: data_toy
+out_dir: runs_tiny
+budget_words: 6000
+heldout_words: 1000
+heldout_eval_lines: 50
+eval_words: 2000
+n_samples_saved: 50
+vocab_size: 600
+n_layer: 2
+n_head: 2
+n_embd: 64
+block_size: 128
+batch_size: 8
+grad_accum: 1
+epochs: 2
+lr: 2.0e-3
+max_new_tokens: 48
+init_words_per_continuation: 15
+min_gen_chunk: 32
+gen_batch_size: 64
+n_boot: 20
+distinct_words: 2000
+lid: script
