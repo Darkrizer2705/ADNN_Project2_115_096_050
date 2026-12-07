@@ -88,7 +88,7 @@ def test_prepare_corpus_with_fake_stream(tmp_path, monkeypatch):
     rows = [{"id": str(i), "title": "t", "text": art(i)} for i in range(30)] + \
            [{"id": "stub", "title": "s", "text": "गाँव छोटा है"},
             {"id": "dup", "title": "d", "text": art(0)}]  # exact duplicate of article 0 -> no new text
-    monkeypatch.setattr(P, "stream_source", lambda lang, source, seed: iter(rows))
+    monkeypatch.setattr(P, "stream_source", lambda lang, source, seed, revision=None: iter(rows))
     P.prepare_corpus("hi", "wikipedia", 10**6, tmp_path, 0, CleanConfig(min_article_words=10))
     st = json.loads((tmp_path / "prepare_stats.json").read_text())
     assert st["stubs_dropped"] == 2 and st["articles_kept"] == 30 and not st["reached_target"]

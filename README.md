@@ -57,7 +57,9 @@ source ~/venvs/mcindic/bin/activate
 hf auth login                         # then accept the FLORES+ terms on its Hugging Face page
 python scripts/check_env.py
 
-python scripts/prepare_data.py --langs en,hi,mr,te    # rebuilds the cleaned corpora (section 3)
+# data: unpack the release (section 3), then FLORES+ and a checksum check
+python scripts/prepare_data.py --langs en,hi,mr,te --skip-wiki
+python scripts/verify_splits.py --check data_manifest/manifest.json
 bash scripts/reproduce_all_runs.sh                     # every run, in the order it was executed
 ```
 
@@ -71,12 +73,17 @@ Raw run outputs (models, generated corpora, 500 samples per generation, `metrics
 
 ## 3. Data
 
-`scripts/prepare_data.py` downloads `wikimedia/wikipedia` (20231101 dumps) for en, hi, mr and te, cleans it with the
-rules in `src/mcindic/clean.py` (NFC normalisation; markup and URLs removed; lines with less than 80% of letters in
-the expected script dropped; sentence-level deduplication; articles under 50 words dropped) and writes
-`data/<lang>/articles.jsonl` plus the FLORES+ dev and devtest files. The first run of each language then splits the
-articles into D0 (2M words), held-out (100k words) and three fresh pools (2M words each) with `data_seed=0`, saved
-under `runs/<setting>/<lang>/pools/`.
+The cleaned Wikipedia corpora and the exact D0 / held-out / fresh splits used in every run are released as
+GitHub release assets, with SHA-256 checksums of every file in `data_manifest/manifest.json`.
+`data_manifest/README.md` describes the data, the licences and three ways to get it:
+
+1. **Download the release** and check it: `python scripts/verify_splits.py --check data_manifest/manifest.json`.
+2. **Rebuild the splits** from the released corpora with `scripts/make_splits.py` (same code as the runs,
+   byte-identical output).
+3. **Rebuild the corpora** from Wikipedia with `scripts/prepare_data.py` (pinned to revision
+   `b04c8d1c`; may select slightly different articles, see `data_manifest/README.md`).
+
+FLORES+ is not redistributed (its terms ask not to); `python scripts/prepare_data.py --skip-wiki` downloads it.
 
 ## 4. Seeds and determinism
 
@@ -109,9 +116,11 @@ configs/       base.yaml (Setting A), base_12gb.yaml (used for all Setting A run
 src/mcindic/   text.py (scripts, aksharas, conjuncts, stem/suffix proxy), clean.py, data.py (pools, regimes),
                metrics.py, loop.py (generational loop), stats.py (collapse rates, interaction, Spearman, safe fraction),
                plots.py, lid.py, backends/ (Qwen, GPT-2 + SentencePiece, vLLM worker, toy n-gram)
-scripts/       prepare_data.py, reclean_data.py, measure_fertility.py, run_loop.py, reproduce_all_runs.sh,
+scripts/       prepare_data.py, reclean_data.py, make_splits.py, verify_splits.py, export_splits.py,
+               measure_fertility.py, run_loop.py, reproduce_all_runs.sh,
                analyze.py, make_paper_figures.py, export_sheets.py, check_env.py, make_toy_data.py,
                fast_plan.sh / phases.sh (the original run plans), run_history/ (the queues actually executed)
+data_manifest/ dataset description, licences, checksums of every corpus and split (manifest.json)
 tests/         unit tests, a full toy run with resume, and the Qwen code path on a tiny model: pytest -q
 results/       saved results, Setting A figures, paper_figures/
 results_B/     the same tables with Setting B figures
